@@ -1,26 +1,26 @@
 class Herdr < Formula
   desc "Agent multiplexer for your terminal (f5-sales-demo fork)"
   homepage "https://github.com/f5-sales-demo/herdr"
-  version "0.21.1"
+  version "0.22.0"
   license "Apache-2.0"
 
   on_macos do
     if Hardware::CPU.arm?
       url "https://github.com/f5-sales-demo/herdr/releases/download/v#{version}/herdr-macos-aarch64", using: :nounzip
-      sha256 "cb25f85f84780e268c0e19e5f5dc078549a1ea2459b4e101cfbafb8c88fd31ba"
+      sha256 "af2ca30181dd83183eb071c764fac7e6bf5dadd6541ae945fc5ab642058befde"
     else
       url "https://github.com/f5-sales-demo/herdr/releases/download/v#{version}/herdr-macos-x86_64", using: :nounzip
-      sha256 "50c181c62ab23f17f7a68f0fd71b10fc85a93b9aa3e5a95424ec31e6b31493ca"
+      sha256 "ed803789d54a25cf6d6a409da3b9056abc1236a16598c840342d8db419676859"
     end
   end
 
   on_linux do
     if Hardware::CPU.arm?
       url "https://github.com/f5-sales-demo/herdr/releases/download/v#{version}/herdr-linux-aarch64", using: :nounzip
-      sha256 "a71d6985830589cbc8cf2ab318f872c971e0421aac6b067007628623010edf18"
+      sha256 "6bbc07439adfd0ff0e2cfc828cbe9d121fa30b08fdbc0d46860fe4a169d3f3e3"
     else
       url "https://github.com/f5-sales-demo/herdr/releases/download/v#{version}/herdr-linux-x86_64", using: :nounzip
-      sha256 "1e711ef30de59bd42ba58aa0a73717a54016482371d4b24559fb454e161972db"
+      sha256 "92d8b0a26f877163bb3c922a6385f15d0b1d26bd6b8996b1882dd6d4674bd0fa"
     end
   end
 

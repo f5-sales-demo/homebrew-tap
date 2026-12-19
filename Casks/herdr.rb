@@ -1,7 +1,7 @@
 cask "herdr" do
-  version "0.21.0"
+  version "0.21.1"
   arch arm: "aarch64", intel: "x86_64"
-  sha256 arm: "889bf104956f808a701e7dd668ffbf18a13dce3ed6f0c2d85452bb412129528f", intel: "b2e67ffc8c767f12687e8c525876af38d2bff4c886f18d9e5a63d205882a8df1"
+  sha256 arm: "f46e5075b5fd2298257ccbd2feb21c778aa43b45ffa80ad145d7a131c82c8422", intel: "ea1a22fb89459803fb105383bc551f38b839b8e9519627e4aba60fc1d6a6dd41"
 
   url "https://github.com/f5-sales-demo/herdr/releases/download/v#{version}/herdr-macos-#{arch}.pkg"
   name "Herdr"

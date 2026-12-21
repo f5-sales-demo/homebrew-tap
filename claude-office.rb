@@ -4,16 +4,16 @@
 class ClaudeOffice < Formula
   desc "Local CORS proxy so the Claude for Office add-in can use a self-hosted LLM gateway"
   homepage "https://github.com/f5-sales-demo/claude-office"
-  version "0.2.1"
+  version "0.3.0"
   license "MIT"
 
   on_macos do
     if Hardware::CPU.arm?
-      url "https://github.com/f5-sales-demo/claude-office/releases/download/v0.2.1/claude-office-darwin-arm64.zip"
-      sha256 "904ec9a36b9fe8e97e800268d65c66f38d740643d401fd8e960a0afd4ddb4c0e"
+      url "https://github.com/f5-sales-demo/claude-office/releases/download/v0.3.0/claude-office-darwin-arm64.zip"
+      sha256 "0fa6097ee005f9da0cd6708fb731f8cf535ec9892205bdccb7f04ba3b71dc6c0"
     else
-      url "https://github.com/f5-sales-demo/claude-office/releases/download/v0.2.1/claude-office-darwin-x64.zip"
-      sha256 "b1b4ab8e7e419d5d0d94a00e5d99f741204be7aa271d2fa550b323d023b905ba"
+      url "https://github.com/f5-sales-demo/claude-office/releases/download/v0.3.0/claude-office-darwin-x64.zip"
+      sha256 "1e1476ca6c2b913a3920c13e3b5470f90531fc0328db0fa3e60c781be4e9ce08"
     end
   end
 
@@ -35,6 +35,8 @@ class ClaudeOffice < Formula
       1. For LiteLLM with an OpenAI model catalog and Anthropic Messages:
            claude-office set-upstream https://your-gateway.example.com --litellm-anthropic
          For transparent forwarding, omit --litellm-anthropic.
+         First setup saves a free HTTPS port for subsequent restarts.
+         Plain HTTP is disabled by default.
          This starts or restarts the background service.
 
       2. In the Claude for Office add-in, open the Gateway tab and set:
@@ -45,8 +47,12 @@ class ClaudeOffice < Formula
          In transparent mode, replace <PATH> with your gateway's API prefix
          or remove it if the API is served at the root.
 
-      Reprint the base URL anytime with:  claude-office url
-      Check gateway reachability with:    claude-office doctor
+      To keep an existing Gateway URL, pin its HTTPS port (formerly 8443 by default):
+        claude-office set-ports --https-port 8443
+      To assign a new HTTPS port: claude-office set-ports --https-port auto
+      Apply port changes with:    brew services restart claude-office
+      Reprint the Gateway URL:   claude-office url
+      Check ports and upstream:   claude-office doctor
     EOS
   end
 end

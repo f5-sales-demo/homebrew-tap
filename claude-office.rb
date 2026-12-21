@@ -4,16 +4,16 @@
 class ClaudeOffice < Formula
   desc "Local CORS proxy so the Claude for Office add-in can use a self-hosted LLM gateway"
   homepage "https://github.com/f5-sales-demo/claude-office"
-  version "0.3.2"
+  version "0.3.3"
   license "MIT"
 
   on_macos do
     if Hardware::CPU.arm?
-      url "https://github.com/f5-sales-demo/claude-office/releases/download/v0.3.2/claude-office-darwin-arm64.zip"
-      sha256 "a33139fef9a385f81466e3f77387eafaf22ade295032fd6ecd7b7371fbc594af"
+      url "https://github.com/f5-sales-demo/claude-office/releases/download/v0.3.3/claude-office-darwin-arm64.zip"
+      sha256 "cb1acb20cd538ccee14b2f2c6b1da3b70b008d8baa2452b2f08279c1b4438f88"
     else
-      url "https://github.com/f5-sales-demo/claude-office/releases/download/v0.3.2/claude-office-darwin-x64.zip"
-      sha256 "a68d9cc019dfaf1f7398eeb1e95c42e95a06d38690da050085f1e1f2a453196f"
+      url "https://github.com/f5-sales-demo/claude-office/releases/download/v0.3.3/claude-office-darwin-x64.zip"
+      sha256 "24a2586d6131868456f9be0798b42a5e2ee32faa4770956be609e2db815c4918"
     end
   end
 

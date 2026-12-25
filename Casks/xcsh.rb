@@ -1,9 +1,9 @@
 cask "xcsh" do
   arch arm: "arm64", intel: "x64"
 
-  version "28.0.2"
-  sha256 arm:   "116b1eb41ffdd4dd05be9ebf0679e9f22dcfda23fe3fc5b77a9b7a6f23995d65",
-         intel: "eb42f654b69ab88d3e4361fdc58f7824fd9eb8a962d41bcce59801334d36e2df"
+  version "28.0.3"
+  sha256 arm:   "a4c3b88ead82d2e1512f3e26545e0240f772905f146851f9c69741a657d98de4",
+         intel: "2d90fe51c52796c327346546749b4d17ee2c1938c0fd4597fd504e675108f347"
 
   url "https://github.com/f5-sales-demo/xcsh/releases/download/v#{version}/xcsh-darwin-#{arch}.dmg"
   name "xcsh"
